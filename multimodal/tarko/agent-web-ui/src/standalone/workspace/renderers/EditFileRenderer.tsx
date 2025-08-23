@@ -4,6 +4,7 @@ import type { editor } from 'monaco-editor';
 import { FiCopy, FiGitBranch } from 'react-icons/fi';
 import { StandardPanelContent } from '../types/panelContent';
 import { FileDisplayMode } from '../types';
+import { normalizeFilePath } from '@/common/utils/pathNormalizer';
 import '@/sdk/code-editor/MonacoCodeEditor.css';
 
 /**
@@ -42,6 +43,7 @@ export const EditFileRenderer: React.FC<EditFileRendererProps> = ({
 
   const { oldContent, newContent, path } = diffData;
   const fileName = path ? path.split('/').pop() || path : 'Edited File';
+  const displayPath = path ? normalizeFilePath(path) : undefined;
 
   return (
     <div className="space-y-4">
@@ -49,7 +51,7 @@ export const EditFileRenderer: React.FC<EditFileRendererProps> = ({
         oldContent={oldContent}
         newContent={newContent}
         fileName={fileName}
-        filePath={path}
+        filePath={displayPath}
         maxHeight="calc(100vh - 215px)"
       />
     </div>
